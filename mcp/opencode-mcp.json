@@ -1,0 +1,54 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "$comment": "opencode MCP config. Merge the 'mcp' block into your opencode.json. Replace placeholders and set env vars before use. Community package/repo names may vary - verify before adding credentials.",
+  "mcp": {
+    "cobaltstrike": {
+      "type": "remote",
+      "url": "http://127.0.0.1:50050/mcp",
+      "enabled": true
+    },
+    "sliver": {
+      "type": "remote",
+      "url": "http://127.0.0.1:31337/mcp",
+      "enabled": true
+    },
+    "metasploit": {
+      "type": "remote",
+      "url": "http://127.0.0.1:55553/mcp",
+      "enabled": true
+    },
+    "nuclei": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-nuclei"],
+      "enabled": true
+    },
+    "nmap": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-server-nmap"],
+      "enabled": true
+    },
+    "burpsuite": {
+      "type": "remote",
+      "url": "http://127.0.0.1:9876/mcp",
+      "enabled": true
+    },
+    "shodan": {
+      "type": "local",
+      "command": ["npx", "-y", "shodan-mcp"],
+      "environment": {
+        "SHODAN_API_KEY": "${SHODAN_API_KEY}"
+      },
+      "enabled": true
+    },
+    "ghidra": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8080/mcp",
+      "enabled": true
+    },
+    "ida-pro": {
+      "type": "remote",
+      "url": "http://127.0.0.1:13337/mcp",
+      "enabled": true
+    }
+  }
+}

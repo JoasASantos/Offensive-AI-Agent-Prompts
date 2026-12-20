@@ -1,0 +1,76 @@
+{
+  "$comment": "Claude Code / Claude Desktop MCP config. Merge into .mcp.json or claude_desktop_config.json. Replace placeholders and set env vars before use. Community package/repo names may vary - verify before adding credentials.",
+  "mcpServers": {
+    "cobaltstrike": {
+      "type": "http",
+      "url": "http://127.0.0.1:50050/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CS_TOKEN}"
+      }
+    },
+    "sliver": {
+      "type": "http",
+      "url": "http://127.0.0.1:31337/mcp"
+    },
+    "mythic": {
+      "type": "http",
+      "url": "http://127.0.0.1:17443/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MYTHIC_API_TOKEN}"
+      }
+    },
+    "metasploit": {
+      "type": "http",
+      "url": "http://127.0.0.1:55553/mcp"
+    },
+    "nuclei": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "mcp-nuclei"]
+    },
+    "nmap": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "mcp-server-nmap"]
+    },
+    "burpsuite": {
+      "type": "http",
+      "url": "http://127.0.0.1:9876/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BURP_API_KEY}"
+      }
+    },
+    "shodan": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "shodan-mcp"],
+      "env": {
+        "SHODAN_API_KEY": "${SHODAN_API_KEY}"
+      }
+    },
+    "virustotal": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "virustotal-mcp"],
+      "env": {
+        "VIRUSTOTAL_API_KEY": "${VIRUSTOTAL_API_KEY}"
+      }
+    },
+    "ghidra": {
+      "type": "http",
+      "url": "http://127.0.0.1:8080/mcp"
+    },
+    "ida-pro": {
+      "type": "http",
+      "url": "http://127.0.0.1:13337/mcp"
+    },
+    "binaryninja": {
+      "type": "http",
+      "url": "http://127.0.0.1:9000/mcp"
+    },
+    "bloodhound": {
+      "type": "http",
+      "url": "http://127.0.0.1:7687/mcp"
+    }
+  }
+}
